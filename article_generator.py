@@ -38,10 +38,15 @@ DIFFICULTY_TAGS = {
 }
 
 
-def keyword_to_slug(keyword: str) -> str:
-    slug = re.sub(r"[^\w\s-]", "", keyword)
-    slug = re.sub(r"\s+", "-", slug.strip())
-    return slug[:80]
+def keyword_to_slug(keyword: str, index: int | None = None) -> str:
+    # 英数字・ハイフンのみ残し、日本語はすべて除去してURLフレンドリーなスラッグを生成
+    slug = re.sub(r"[^\w\s-]", "", keyword, flags=re.ASCII)
+    slug = re.sub(r"\s+", "-", slug.strip()).strip("-").lower()
+    prefix = f"{index:04d}" if index is not None else "article"
+    # 英字を含まない（数字のみ・空）場合はインデックスで代替
+    if not slug or not re.search(r"[a-z]", slug):
+        return f"it-career-{prefix}"
+    return f"{prefix}-{slug[:70]}"
 
 
 def build_frontmatter(keyword: str, difficulty: str, intent: str) -> str:
@@ -180,7 +185,7 @@ def generate_body_with_api(
     return message.content[0].text
 
 
-def process_keyword(row: dict, use_api: bool = False) -> Path:
+def process_keyword(row: dict, use_api: bool = False, index: int = 0) -> Path:
     keyword = row["keyword"].strip()
     difficulty = row["difficulty"].strip()
     intent = row["search_intent"].strip()
@@ -195,7 +200,7 @@ def process_keyword(row: dict, use_api: bool = False) -> Path:
     else:
         content = frontmatter + outline_body
 
-    slug = keyword_to_slug(keyword)
+    slug = keyword_to_slug(keyword, index=index)
     output_path = POSTS_DIR / f"{slug}.md"
     output_path.write_text(content, encoding="utf-8")
     return output_path
@@ -221,7 +226,7 @@ def main(
     print(f"[開始] {len(rows)} 件の記事を生成します (API={use_api})")
     print(f"       出力先: {POSTS_DIR.resolve()}")
     for i, row in enumerate(rows, 1):
-        path = process_keyword(row, use_api=use_api)
+        path = process_keyword(row, use_api=use_api, index=i)
         print(f"  [{i}/{len(rows)}] 保存: {path}")
         if use_api:
             time.sleep(1)
