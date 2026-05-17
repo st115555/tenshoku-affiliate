@@ -332,3 +332,160 @@ body {
   font-size: 0.83rem;
   background: var(--surface) !important;
 }
+
+/* ============================================
+   Q&A ショートコード（皿・アーサー）
+   ============================================ */
+.qa-block {
+  margin: 36px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qa-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* アーサーの回答は右側レイアウト */
+.qa-row-answer {
+  flex-direction: row-reverse;
+}
+
+/* ─── アイコン共通 ─── */
+.qa-icon {
+  flex-shrink: 0;
+  width: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.qa-avatar-reader {
+  width: 52px;
+  height: 52px;
+  font-size: 1.7rem;
+  border-radius: 50%;
+  background: #EDF2F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #CBD5E0;
+}
+
+.qa-arthur-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  object-fit: cover;
+  background: var(--primary-light);
+}
+
+.qa-icon-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ─── 吹き出し共通 ─── */
+.qa-bubble {
+  max-width: calc(100% - 90px);
+  padding: 16px 20px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  position: relative;
+  word-break: break-word;
+}
+
+/* 読者の質問：左側・グレー */
+.qa-bubble-question {
+  background: #EDF2F7;
+  color: var(--text);
+  border-radius: 4px 16px 16px 16px;
+  font-weight: 600;
+}
+.qa-bubble-question::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: -9px;
+  border: 9px solid transparent;
+  border-right-color: #EDF2F7;
+  border-left-width: 0;
+}
+
+/* アーサーの回答：右側・ブルー */
+.qa-bubble-answer {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-radius: 16px 4px 16px 16px;
+}
+.qa-bubble-answer::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: -9px;
+  border: 9px solid transparent;
+  border-left-color: var(--primary);
+  border-right-width: 0;
+}
+
+/* 吹き出し内のMarkdown要素リセット */
+.qa-bubble-answer p          { color: #FFFFFF; margin: 0 0 10px; }
+.qa-bubble-answer p:last-child{ margin-bottom: 0; }
+.qa-bubble-answer strong     { color: #FFE680; }
+.qa-bubble-answer a          { color: #FFE680; text-decoration: underline; }
+.qa-bubble-answer ul,
+.qa-bubble-answer ol         { color: #FFFFFF; padding-left: 20px; margin: 8px 0; }
+.qa-bubble-answer li         { margin-bottom: 4px; }
+.qa-bubble-answer code       { background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 4px; }
+
+/* アフィリエイトリンクエリア */
+.affiliate-box {
+  margin: 32px 0;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(74,144,226,0.07), rgba(255,107,107,0.05));
+  border: 2px solid rgba(74,144,226,0.22);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.affiliate-box p {
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.affiliate-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--primary), #2a6fbd);
+  color: #FFFFFF !important;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+  transition: transform var(--ease), box-shadow var(--ease);
+  box-shadow: 0 4px 14px rgba(74,144,226,0.35);
+}
+.affiliate-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(74,144,226,0.45);
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+  .qa-bubble {
+    font-size: 0.88rem;
+    padding: 12px 15px;
+    max-width: calc(100% - 72px);
+  }
+  .qa-icon            { width: 52px; }
+  .qa-arthur-img,
+  .qa-avatar-reader   { width: 44px; height: 44px; }
+  .qa-avatar-reader   { font-size: 1.4rem; }
+}

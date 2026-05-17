@@ -1,0 +1,28 @@
+{{- $q := .Get "q" -}}
+<div class="qa-block">
+
+  {{/* ─── 読者の質問（左） ─── */}}
+  <div class="qa-row qa-row-question">
+    <div class="qa-icon">
+      <div class="qa-avatar-reader">🙋</div>
+      <span class="qa-icon-label">読者</span>
+    </div>
+    <div class="qa-bubble qa-bubble-question">{{ $q }}</div>
+  </div>
+
+  {{/* ─── 皿・アーサーの回答（右） ─── */}}
+  <div class="qa-row qa-row-answer">
+    <div class="qa-bubble qa-bubble-answer">
+      {{- .Inner | markdownify -}}
+    </div>
+    <div class="qa-icon">
+      <img
+        src="{{ "images/arthur.svg" | relURL }}"
+        alt="皿・アーサー"
+        class="qa-arthur-img"
+      >
+      <span class="qa-icon-label">アーサー</span>
+    </div>
+  </div>
+
+</div>
