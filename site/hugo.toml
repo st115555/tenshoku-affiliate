@@ -23,6 +23,9 @@ paginate = 10
   ShowWordCount = true
   comments = false
 
+  [params.assets]
+    customCSS = ["css/custom.css"]
+
   [params.homeInfoParams]
     Title = "IT転職を成功させるための情報サイト"
     Content = "エンジニア・IT職種への転職に特化した情報を発信しています。未経験からの転職ロードマップ、転職エージェント比較、年収交渉術など、転職成功に必要な情報をすべて網羅。"

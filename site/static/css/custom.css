@@ -1,0 +1,334 @@
+/* ============================================
+   IT転職ガイド - カスタムデザイン
+   フォント: Noto Sans JP
+   メイン: #4A90E2 / アクセント: #FF6B6B
+   ============================================ */
+
+/* === CSS Variables === */
+:root {
+  --primary:      #4A90E2;
+  --primary-light: rgba(74, 144, 226, 0.10);
+  --accent:       #FF6B6B;
+  --accent-light: rgba(255, 107, 107, 0.10);
+  --bg:           #F7F9FC;
+  --surface:      #FFFFFF;
+  --text:         #2D3748;
+  --text-muted:   #718096;
+  --border:       #E2E8F0;
+  --radius:       16px;
+  --radius-sm:    8px;
+  --shadow-sm:    0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md:    0 4px 20px rgba(0, 0, 0, 0.10);
+  --shadow-hover: 0 12px 36px rgba(74, 144, 226, 0.22);
+  --ease:         0.25s ease;
+}
+
+/* === Base === */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Header === */
+.header {
+  background: var(--surface) !important;
+  border-bottom: 2px solid var(--primary) !important;
+  box-shadow: var(--shadow-sm) !important;
+  padding: 0 32px !important;
+}
+
+/* ロゴ：グラデーションでポップに */
+.logo a,
+.logo a:visited {
+  font-size: 1.35rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none !important;
+}
+
+/* ナビゲーション */
+#menu a {
+  color: var(--text) !important;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  transition: background var(--ease), color var(--ease);
+}
+#menu a:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+/* === Main wrapper === */
+.main {
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  padding: 48px 24px !important;
+}
+
+/* === Hero section（トップ） === */
+.hero-section {
+  text-align: center;
+  padding: 60px 36px 52px;
+  background: linear-gradient(
+    135deg,
+    rgba(74, 144, 226, 0.07) 0%,
+    rgba(255, 107, 107, 0.05) 100%
+  );
+  border-radius: 24px;
+  border: 1px solid rgba(74, 144, 226, 0.14);
+  margin-bottom: 56px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.hero-content {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.95;
+}
+
+/* === Section title === */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 28px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === Posts grid（トップページのカードグリッド） === */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+@media (max-width: 900px) {
+  .posts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .posts-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero-title  { font-size: 1.5rem; }
+  .hero-section{ padding: 40px 20px; }
+  .main        { padding: 32px 16px !important; }
+}
+
+/* === Post card === */
+.post-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+  overflow: hidden;
+}
+.post-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(74, 144, 226, 0.28);
+}
+
+.post-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.post-card-inner {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* カード上部のアクセントライン */
+.post-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.post-card-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--ease);
+}
+.post-card:hover .post-card-title { color: var(--primary); }
+
+.post-card-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.post-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.post-card-date {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.post-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.post-tag {
+  font-size: 0.70rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* === 記事一覧ページ（/posts/）のエントリー === */
+.post-entry {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 32px !important;
+  margin-bottom: 20px !important;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.post-entry:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.entry-hint-parent { display: none; }
+
+/* === 記事本文ページ === */
+.post-header { margin-bottom: 36px; }
+
+.post-title {
+  font-size: 1.75rem !important;
+  font-weight: 900 !important;
+  color: var(--text) !important;
+  line-height: 1.5 !important;
+}
+
+.post-content h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 8px;
+  margin-top: 52px;
+  margin-bottom: 20px;
+}
+
+.post-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 36px;
+  margin-bottom: 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+}
+
+.post-content a {
+  color: var(--primary);
+  text-decoration-color: rgba(74, 144, 226, 0.35);
+  text-underline-offset: 3px;
+}
+.post-content a:hover { text-decoration-color: var(--primary); }
+
+.post-content blockquote {
+  border-left: 4px solid var(--primary);
+  background: var(--primary-light);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 24px 0;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* === タグページ === */
+.terms-tags a {
+  display: inline-block;
+  padding: 6px 18px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin: 5px;
+  text-decoration: none;
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+.terms-tags a:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* === Table of Contents === */
+.toc {
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  border: 1px solid rgba(74, 144, 226, 0.18);
+  margin-bottom: 32px;
+}
+.toc details summary {
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* === Footer === */
+.footer {
+  border-top: 1px solid var(--border) !important;
+  padding: 28px 24px !important;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  background: var(--surface) !important;
+}

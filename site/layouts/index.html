@@ -1,0 +1,41 @@
+{{- define "main" }}
+<div class="home-wrapper">
+
+  {{- with .Site.Params.homeInfoParams }}
+  <div class="hero-section">
+    <h1 class="hero-title">{{ .Title }}</h1>
+    <p class="hero-content">{{ .Content }}</p>
+  </div>
+  {{- end }}
+
+  <section class="posts-section">
+    <h2 class="section-title">最新記事</h2>
+    <div class="posts-grid">
+      {{- $pages := where .Site.RegularPages "Section" "posts" }}
+      {{- range $pages.ByDate.Reverse }}
+      <article class="post-card">
+        <a href="{{ .RelPermalink }}" class="post-card-link">
+          <div class="post-card-inner">
+            <h3 class="post-card-title">{{ .Title }}</h3>
+            {{- with .Description }}
+            <p class="post-card-desc">{{ . }}</p>
+            {{- end }}
+            <div class="post-card-footer">
+              <time class="post-card-date">{{ .Date.Format "2006年01月02日" }}</time>
+              {{- if .Params.tags }}
+              <div class="post-card-tags">
+                {{- range first 2 .Params.tags }}
+                <span class="post-tag">{{ . }}</span>
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+          </div>
+        </a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+</div>
+{{- end }}
