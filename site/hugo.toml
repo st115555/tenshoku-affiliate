@@ -1,0 +1,61 @@
+baseURL = "https://st115555.github.io/tenshoku-affiliate/"
+languageCode = "ja"
+title = "IT転職ガイド｜エンジニア転職を成功させる完全情報サイト"
+theme = "PaperMod"
+defaultContentLanguage = "ja"
+hasCJKLanguage = true
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+paginate = 10
+
+[params]
+  author = "IT転職ガイド編集部"
+  description = "エンジニア・IT職種への転職を徹底サポート。未経験からの転職方法、おすすめエージェント比較、年収交渉のコツまで網羅。"
+  defaultTheme = "light"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowWordCount = true
+  comments = false
+
+  [params.homeInfoParams]
+    Title = "IT転職を成功させるための情報サイト"
+    Content = "エンジニア・IT職種への転職に特化した情報を発信しています。未経験からの転職ロードマップ、転職エージェント比較、年収交渉術など、転職成功に必要な情報をすべて網羅。"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/st115555"
+
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "ホーム"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    identifier = "posts"
+    name = "記事一覧"
+    url = "/posts/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "タグ"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "検索"
+    url = "/search/"
+    weight = 40
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"

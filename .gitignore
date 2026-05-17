@@ -1,0 +1,21 @@
+# 環境変数（絶対にコミットしない）
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Hugo ビルド成果物（GitHub Actions でビルドするため不要）
+site/public/
+site/resources/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
